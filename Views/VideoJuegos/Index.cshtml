@@ -1,0 +1,108 @@
+@model IEnumerable<Appweb2.Models.VideoJuegos>
+
+@{
+    ViewData["Title"] = "Administrar Juegos";
+}
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color:#FFD700;">
+            <i class="fas fa-list me-2"></i>Administrar Juegos
+        </h2>
+        <a asp-action="Create" class="btn btn-warning fw-bold">
+            <i class="fas fa-plus me-1"></i>Agregar Juego
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle border-secondary" style="font-size:.9rem;">
+            <thead style="background:#1a1a3a; color:#FFD700;">
+                <tr>
+                    <th>Imagen</th>
+                    <th>Título</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Edad mín.</th>
+                    <th>Nuevo</th>
+                    <th>Promo</th>
+                    <th>Fecha agregado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var juego in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrEmpty(juego.ImagenUrl))
+                            {
+                                <img src="@juego.ImagenUrl" style="height:50px; width:70px; object-fit:cover; border-radius:6px;" />
+                            }
+                            else
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                        </td>
+                        <td class="fw-bold">@juego.titulo</td>
+                        <td>
+                            <span class="badge" style="background:#2a2a5a; color:#aaa; border:1px solid #3a3a6a;">
+                                @juego.categoria
+                            </span>
+                        </td>
+                        <td class="text-warning fw-bold">$@juego.precio</td>
+                        <td>
+                            <span class="badge bg-secondary">+@juego.EdadMinima</span>
+                        </td>
+                        <td>
+                            @if (juego.EsNuevo)
+                            {
+                                <span class="badge bg-success">✓ Sí</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">No</span>
+                            }
+                        </td>
+                        <td>
+                            @if (juego.EsPromocion)
+                            {
+                                <span class="badge bg-danger">✓ Sí</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">No</span>
+                            }
+                        </td>
+                        <td class="text-muted" style="font-size:.8rem;">
+                            @juego.FechaAgregado.ToString("dd/MM/yyyy")
+                        </td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                <a asp-action="Edit" asp-route-id="@juego.Id"
+                                   class="btn btn-sm btn-outline-warning" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a asp-action="Details" asp-route-id="@juego.Id"
+                                   class="btn btn-sm btn-outline-info" title="Ver">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@juego.Id"
+                                   class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">
+                            No hay juegos registrados aún.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

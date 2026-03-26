@@ -1,0 +1,24 @@
+﻿@model Appweb2.Models.VideoJuegos
+
+@{
+    ViewData["Title"] = "Detalle Videojuego";
+}
+
+<h2>Detalle Videojuego</h2>
+
+<div class="card" style="max-width: 500px;">
+    @if (!string.IsNullOrEmpty(Model.ImagenUrl))
+    {
+        <img src="@Model.ImagenUrl" alt="@Model.titulo" class="card-img-top" style="max-height: 300px; object-fit: cover;" />
+    }
+    <div class="card-body">
+        <h4 class="card-title">@Model.titulo</h4>
+        <p><strong>Precio:</strong> $@Model.precio</p>
+        <p><strong>Categoría:</strong> @Model.categoria</p>
+        <p><strong>Descripción:</strong> @Model.descripcion</p>
+    </div>
+</div>
+
+<br />
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

@@ -1,0 +1,137 @@
+@model IEnumerable<Appweb2.Models.VideoJuegos>
+
+@{
+    ViewData["Title"] = "GameStore";
+}
+
+<!-- ENLACES RÁPIDOS -->
+<div class="row g-3 mb-5 text-center">
+    <div class="col-6 col-md-3">
+        <a href="@Url.Action("Categorias","Home")" class="text-decoration-none">
+            <div class="enlace-rapido">
+                <div class="icono">🎮</div>
+                <div class="fw-bold" style="color:#FFD700;">Categorías</div>
+                <small class="text-muted">Explora por tipo de juego</small>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-3">
+        <a href="@Url.Action("NuevosJuegos","Home")" class="text-decoration-none">
+            <div class="enlace-rapido">
+                <div class="icono">⭐</div>
+                <div class="fw-bold" style="color:#FFD700;">Nuevos Juegos</div>
+                <small class="text-muted">Lo último en la tienda</small>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-3">
+        <a href="@Url.Action("Promociones","Home")" class="text-decoration-none">
+            <div class="enlace-rapido">
+                <div class="icono">🏷️</div>
+                <div class="fw-bold" style="color:#FFD700;">Promociones</div>
+                <small class="text-muted">Ofertas especiales</small>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-3">
+        <a href="@Url.Action("Index","VideoJuegos")" class="text-decoration-none">
+            <div class="enlace-rapido">
+                <div class="icono">🛠️</div>
+                <div class="fw-bold" style="color:#FFD700;">Admin</div>
+                <small class="text-muted">Gestionar catálogo</small>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- TÍTULO -->
+<h2 class="text-center fw-bold mb-4" style="color:#FFD700;">
+    Últimos en la Tienda
+</h2>
+
+<!-- TARJETAS DE JUEGOS -->
+<div class="row g-4">
+    @foreach (var juego in Model)
+    {
+        <div class="col-md-6 col-lg-4 col-xl-3">
+            <div class="card game-card h-100">
+
+                <!-- BADGE EDAD -->
+                <div class="badge-top">+@juego.EdadMinima</div>
+
+                @if (juego.EsPromocion)
+                {
+                    <div class="badge-promo">🏷️ OFERTA</div>
+                }
+
+                <!-- FAVORITO -->
+                <div class="favorite">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+
+                <!-- IMAGEN -->
+                @if (!string.IsNullOrEmpty(juego.ImagenUrl))
+                {
+                    <img src="@juego.ImagenUrl" class="card-img-top game-img" alt="@juego.titulo" />
+                }
+                else
+                {
+                    <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
+                         style="height:200px;">
+                        <i class="fas fa-gamepad fa-3x opacity-50"></i>
+                    </div>
+                }
+
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">@juego.titulo</h5>
+                    <h4 class="price mt-2">$@juego.precio</h4>
+
+                    @if (juego.EsNuevo)
+                    {
+                        <span class="badge bg-success mb-1" style="width:fit-content;">NUEVO</span>
+                    }
+
+                    <div class="d-flex align-items-center mt-auto">
+                        <i class="fa-solid fa-gamepad me-2 text-warning"></i>
+                        <span class="text-muted">@juego.categoria</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="col-12 text-center text-muted py-5">
+            <i class="fas fa-ghost fa-3x mb-3 opacity-50"></i>
+            <p>No hay juegos en la tienda todavía.</p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+<style>
+    .enlace-rapido {
+        background: #1a1a2e;
+        border: 1px solid #2a2a4a;
+        border-radius: 12px;
+        padding: 20px 10px;
+        transition: all .2s;
+        cursor: pointer;
+    }
+    .enlace-rapido:hover {
+        border-color: #FFD700;
+        transform: translateY(-4px);
+        box-shadow: 0 6px 20px rgba(255,215,0,.2);
+    }
+    .enlace-rapido .icono { font-size: 2rem; margin-bottom: 8px; }
+
+    .badge-promo {
+        position: absolute; top: 10px; left: 10px;
+        background: #e63946; color: #fff;
+        font-size: .7rem; padding: 3px 8px;
+        border-radius: 6px; font-weight: 700; z-index: 2;
+    }
+</style>
+}

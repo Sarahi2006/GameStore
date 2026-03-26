@@ -1,0 +1,63 @@
+@{
+    Layout = null;
+}
+
+@model Appweb2.Models.Login
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar Sesión – GameStore</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="bg-dark-custom d-flex align-items-center justify-content-center" style="min-height:100vh;">
+
+    <div class="col-md-4 col-sm-10 col-11">
+        <div class="card p-4 shadow rounded-4" style="background:#1a1a2e; border:1px solid #FFD700;">
+
+            <h3 class="text-center mb-4 fw-bold" style="color:#FFD700;">
+                <i class="fas fa-gamepad me-2"></i> GameStore
+            </h3>
+            <p class="text-center text-muted mb-4">Iniciar sesión</p>
+
+            @* CORREGIDO: asp-action apunta a "Login" (el método POST) *@
+            <form method="post" asp-controller="Account" asp-action="Login">
+                @Html.AntiForgeryToken()
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-circle me-1"></i> @ViewBag.Error
+                    </div>
+                }
+
+                <div class="mb-3">
+                    <label class="form-label text-light">Correo</label>
+                    @* CORREGIDO: asp-for="Correo" (coincide con Login.Correo) *@
+                    <input type="email" class="form-control bg-dark text-light border-secondary"
+                           asp-for="Correo" placeholder="correo@ejemplo.com" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-light">Contraseña</label>
+                    @* CORREGIDO: asp-for="Password" ahora es string, no byte[] *@
+                    <input type="password" class="form-control bg-dark text-light border-secondary"
+                           asp-for="Password" placeholder="••••••••" required />
+                </div>
+
+                <button type="submit" class="btn btn-warning w-100 fw-bold mt-2">
+                    Ingresar
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

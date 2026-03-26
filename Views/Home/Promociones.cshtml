@@ -1,0 +1,68 @@
+@model IEnumerable<Appweb2.Models.VideoJuegos>
+
+@{
+    ViewData["Title"] = "Promociones";
+}
+
+<h2 class="fw-bold mb-4" style="color:#FFD700;">
+    <i class="fas fa-tags me-2"></i>Promociones
+    <small class="text-muted fs-6 ms-2">Ofertas especiales</small>
+</h2>
+
+@if (!Model.Any())
+{
+    <div class="text-center text-muted py-5">
+        <i class="fas fa-tags fa-3x mb-3 opacity-50"></i>
+        <p>No hay juegos en promoción actualmente.</p>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var juego in Model)
+        {
+            <div class="col-md-6 col-lg-4 col-xl-3">
+                <div class="card game-card h-100" style="border-color:#e63946 !important;">
+                    <div class="badge-top">+@juego.EdadMinima</div>
+                    <div class="badge-promo">🏷️ OFERTA</div>
+
+                    @if (!string.IsNullOrEmpty(juego.ImagenUrl))
+                    {
+                        <img src="@juego.ImagenUrl" class="card-img-top game-img" alt="@juego.titulo" />
+                    }
+                    else
+                    {
+                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
+                             style="height:200px;">
+                            <i class="fas fa-gamepad fa-3x opacity-50"></i>
+                        </div>
+                    }
+
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">@juego.titulo</h5>
+                        <h4 class="price mt-2" style="color:#e63946;">$@juego.precio</h4>
+                        @if (juego.EsNuevo)
+                        {
+                            <span class="badge bg-success mb-1" style="width:fit-content;">NUEVO</span>
+                        }
+                        <div class="d-flex align-items-center mt-auto">
+                            <i class="fa-solid fa-gamepad me-2 text-warning"></i>
+                            <span class="text-muted">@juego.categoria</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+<style>
+    .badge-promo {
+        position: absolute; top: 10px; left: 10px;
+        background: #e63946; color: #fff;
+        font-size: .7rem; padding: 3px 8px;
+        border-radius: 6px; font-weight: 700; z-index: 2;
+    }
+</style>
+}

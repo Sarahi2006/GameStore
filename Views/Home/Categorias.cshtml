@@ -1,0 +1,112 @@
+@model IEnumerable<Appweb2.Models.VideoJuegos>
+
+@{
+    ViewData["Title"] = "Categorías";
+    var categorias      = ViewBag.Categorias as List<string> ?? new List<string>();
+    var categoriaActiva = ViewBag.CategoriaActiva as string;
+}
+
+<h2 class="fw-bold mb-4" style="color:#FFD700;">
+    <i class="fas fa-gamepad me-2"></i>
+    @(string.IsNullOrEmpty(categoriaActiva) ? "Explorar por Categoría" : categoriaActiva)
+</h2>
+
+<!-- GRID DE CATEGORÍAS -->
+@if (string.IsNullOrEmpty(categoriaActiva))
+{
+    <div class="row g-3 mb-5">
+        @foreach (var cat in categorias)
+        {
+            <div class="col-6 col-md-4 col-lg-3">
+                <a href="@Url.Action("Categorias","Home", new { categoria = cat })"
+                   class="d-block text-decoration-none">
+                    <div class="card h-100 text-center py-4 categoria-card">
+                        <div class="mb-2" style="font-size:2.2rem;">🎮</div>
+                        <h5 class="fw-bold mb-0" style="color:#FFD700;">@cat</h5>
+                        <small class="text-muted">Ver juegos</small>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <!-- BOTÓN VOLVER -->
+    <a href="@Url.Action("Categorias","Home")" class="btn btn-outline-warning mb-4">
+        <i class="fas fa-arrow-left me-1"></i> Ver todas las categorías
+    </a>
+
+    <!-- JUEGOS DE LA CATEGORÍA -->
+    <div class="row g-4">
+        @foreach (var juego in Model)
+        {
+            <div class="col-md-6 col-lg-4 col-xl-3">
+                <div class="card game-card h-100">
+                    <div class="badge-top">+@juego.EdadMinima</div>
+
+                    @if (juego.EsPromocion)
+                    {
+                        <div class="badge-promo">🏷️ OFERTA</div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(juego.ImagenUrl))
+                    {
+                        <img src="@juego.ImagenUrl" class="card-img-top game-img" alt="@juego.titulo" />
+                    }
+                    else
+                    {
+                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
+                             style="height:200px;">
+                            <i class="fas fa-gamepad fa-3x opacity-50"></i>
+                        </div>
+                    }
+
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">@juego.titulo</h5>
+                        <h4 class="price mt-2">$@juego.precio</h4>
+                        @if (juego.EsNuevo)
+                        {
+                            <span class="badge bg-success mb-1" style="width:fit-content;">NUEVO</span>
+                        }
+                        <div class="d-flex align-items-center mt-auto">
+                            <i class="fa-solid fa-gamepad me-2 text-warning"></i>
+                            <span class="text-muted">@juego.categoria</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (!Model.Any())
+        {
+            <div class="col-12 text-center text-muted py-5">
+                <i class="fas fa-ghost fa-3x mb-3 opacity-50"></i>
+                <p>No hay juegos en esta categoría todavía.</p>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+<style>
+    .categoria-card {
+        background: #1a1a2e;
+        border: 1px solid #2a2a4a;
+        border-radius: 12px;
+        transition: all .2s;
+        cursor: pointer;
+    }
+    .categoria-card:hover {
+        border-color: #FFD700;
+        transform: translateY(-4px);
+        box-shadow: 0 6px 20px rgba(255,215,0,.2);
+    }
+    .badge-promo {
+        position: absolute; top: 10px; left: 10px;
+        background: #e63946; color: #fff;
+        font-size: .7rem; padding: 3px 8px;
+        border-radius: 6px; font-weight: 700; z-index: 2;
+    }
+</style>
+}

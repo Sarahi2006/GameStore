@@ -1,0 +1,25 @@
+﻿@model Appweb2.Models.VideoJuegos
+
+@{
+    ViewData["Title"] = "Eliminar Videojuego";
+}
+
+<h2>Eliminar Videojuego</h2>
+
+<h4>¿Estás seguro que deseas eliminar esto?</h4>
+
+<div>
+    <strong>@Model.titulo</strong> - $@Model.precio
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

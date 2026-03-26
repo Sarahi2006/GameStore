@@ -1,0 +1,98 @@
+@model Appweb2.Models.VideoJuegos
+
+@{
+    ViewData["Title"] = "Editar Juego";
+}
+
+<div class="container mt-4" style="max-width:700px;">
+    <h2 class="fw-bold mb-4" style="color:#FFD700;">
+        <i class="fas fa-edit me-2"></i>Editar Juego
+    </h2>
+
+    <form method="post" asp-action="Edit" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="ImagenUrl" />
+        <input type="hidden" asp-for="FechaAgregado" />
+
+        <div class="mb-3">
+            <label asp-for="titulo" class="form-label text-light">Título</label>
+            <input asp-for="titulo" class="form-control bg-dark text-light border-secondary" />
+            <span asp-validation-for="titulo" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="precio" class="form-label text-light">Precio ($)</label>
+                <input asp-for="precio" type="number" step="0.01"
+                       class="form-control bg-dark text-light border-secondary" />
+                <span asp-validation-for="precio" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="EdadMinima" class="form-label text-light">Edad mínima</label>
+                <input asp-for="EdadMinima" type="number" min="0" max="99"
+                       class="form-control bg-dark text-light border-secondary" />
+                <span asp-validation-for="EdadMinima" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="categoria" class="form-label text-light">Categoría</label>
+            <input asp-for="categoria" class="form-control bg-dark text-light border-secondary" />
+            <span asp-validation-for="categoria" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="descripcion" class="form-label text-light">Descripción</label>
+            <textarea asp-for="descripcion" rows="3"
+                      class="form-control bg-dark text-light border-secondary"></textarea>
+            <span asp-validation-for="descripcion" class="text-danger"></span>
+        </div>
+
+        <!-- Imagen actual -->
+        @if (!string.IsNullOrEmpty(Model.ImagenUrl))
+        {
+            <div class="mb-2">
+                <label class="form-label text-muted small">Imagen actual</label><br />
+                <img src="@Model.ImagenUrl" style="height:80px; border-radius:8px; border:1px solid #3a3a5c;" />
+            </div>
+        }
+
+        <div class="mb-3">
+            <label class="form-label text-light">Cambiar imagen (opcional)</label>
+            <input type="file" name="imagenFile" accept="image/*"
+                   class="form-control bg-dark text-light border-secondary" />
+        </div>
+
+        <!-- ── Opciones booleanas ── -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="form-check form-switch">
+                    <input asp-for="EsNuevo" class="form-check-input" type="checkbox" role="switch" />
+                    <label asp-for="EsNuevo" class="form-check-label text-light">
+                        <i class="fas fa-star text-warning me-1"></i> Es Juego Nuevo
+                    </label>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-check form-switch">
+                    <input asp-for="EsPromocion" class="form-check-input" type="checkbox" role-"switch" />
+                    <label asp-for="EsPromocion" class="form-check-label text-light">
+                        <i class="fas fa-tags text-danger me-1"></i> En Promoción
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-warning fw-bold">
+                <i class="fas fa-save me-1"></i>Guardar Cambios
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
